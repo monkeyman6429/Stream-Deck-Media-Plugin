@@ -15,6 +15,7 @@ Works with the **Stream Deck** (15 keys, including MK.2), **Mini** (6 keys) and 
 1. Find **Full Screen Media** in the action list and drag it onto a key in your normal profile.
 2. Click **Choose file...** and pick a picture, GIF or video.
 3. Press the key to fill the deck. Press any key to go back.
+4. For a video, tick **Sound** to play its sound through your PC. A **Volume** slider then appears below it, and each button keeps its own volume.
 
 ## Uninstall
 

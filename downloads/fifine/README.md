@@ -17,6 +17,7 @@ To check, press `Win + R`, paste `%APPDATA%\HotSpot\StreamDock` and press Enter.
 1. Find **Full Screen Media** in the action list and drag it onto a button.
 2. Click **Choose file...** and pick a picture, GIF or video.
 3. Press the button on your deck to fill it. Press any key to go back.
+4. For a video, tick **Sound** to play its sound through your PC. A **Volume** slider then appears below it, and each button keeps its own volume.
 
 ## Uninstall
 
