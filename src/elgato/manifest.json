@@ -2,7 +2,7 @@
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "UUID": "com.monkeyman6429.fullscreenmedia",
   "Name": "Full Screen Media",
-  "Version": "1.1.1.0",
+  "Version": "1.1.2.0",
   "Author": "monkeyman6429",
   "Description": "Put a picture, GIF or video on a button and press it to fill the whole deck.",
   "URL": "https://github.com/monkeyman6429/Stream-Deck-Media-Plugin",

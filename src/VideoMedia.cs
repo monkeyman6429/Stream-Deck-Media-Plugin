@@ -80,7 +80,7 @@ class VideoMedia : Media
             if (sound)
             {
                 audio = new Windows.Media.Playback.MediaPlayer();
-                audio.Volume = Math.Pow(volume / 100.0, 1 / 0.6);   // loudness follows signal^0.6, so this makes 50% sound half as loud
+                audio.Volume = 0.5 * Math.Pow(volume / 100.0, 1.17);   // tuned by ear: 100% is half of full signal, because full signal is too loud
                 audio.Source = Windows.Media.Core.MediaSource.CreateFromUri(new Uri(path));
                 audio.Play();
             }
