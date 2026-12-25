@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Full Screen Media</title>
+<style>
+  body { margin: 0; padding: 12px; background: #2d2d2d; color: #d8d8d8; font: 13px "Segoe UI", sans-serif; }
+  .row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .row > label:first-child, .row > span:first-child { width: 80px; flex: none; text-align: right; color: #a8a8a8; }
+  button, select { background: #454545; color: #fff; border: 1px solid #5a5a5a; border-radius: 4px; padding: 6px 12px; font: inherit; }
+  button:hover, select:hover { background: #505050; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #0078ff; }
+  #name { overflow-wrap: anywhere; }
+  #error { color: #ff9b8f; margin: 0 0 12px 90px; }
+  #error:empty { display: none; }
+</style>
+</head>
+<body>
+  <div class="row"><span>File</span><button id="browse">Choose file…</button><button id="clear">Remove</button></div>
+  <div class="row"><span></span><div id="name">No file chosen</div></div>
+  <div id="error" role="alert"></div>
+  <div class="row"><label for="fit">Fit</label>
+    <select id="fit">
+      <option value="cover">Fill (crop edges)</option>
+      <option value="contain">Show all (black bars)</option>
+      <option value="stretch">Stretch</option>
+    </select></div>
+  <div class="row"><label for="sound">Sound</label><input type="checkbox" id="sound"><span>Play video sound on the PC</span></div>
+<script>
+  var ws, uuid, info;
+  function $(id) { return document.getElementById(id); }
+  function show(s) {
+    $('name').textContent = s.file ? s.file.split(/[\\/]/).pop() : 'No file chosen';
+    $('name').title = s.file || '';
+    $('clear').hidden = !s.file;
+    $('fit').value = s.fit || 'cover';
+    $('sound').checked = !!s.sound;
+    $('error').textContent = s.error || '';
+  }
+  function tell(p) {
+    if (!ws || ws.readyState !== 1) return;
+    p.context = info.context;
+    ws.send(JSON.stringify({ event: 'sendToPlugin', action: info.action, context: uuid, payload: p }));
+  }
+  function connect(port, id, registerEvent, appInfo, actionInfo) {
+    uuid = id;
+    info = JSON.parse(actionInfo);
+    show((info.payload && info.payload.settings) || {});
+    ws = new WebSocket('ws://127.0.0.1:' + port);
+    ws.onopen = function () { ws.send(JSON.stringify({ event: registerEvent, uuid: id })); tell({ cmd: 'hello' }); };
+    ws.onmessage = function (m) {
+      var e = JSON.parse(m.data);
+      if (e.event === 'sendToPropertyInspector') show(e.payload);
+    };
+  }
+  window.connectElgatoStreamDeckSocket = window.connectMiraBoxSDSocket = window.connectSDSocket = connect;
+  function set() { tell({ cmd: 'set', fit: $('fit').value, sound: $('sound').checked }); }
+  $('browse').onclick = function () { tell({ cmd: 'browse' }); };
+  $('clear').onclick = function () { tell({ cmd: 'clear' }); };
+  $('fit').onchange = $('sound').onchange = set;
+</script>
+</body>
+</html>

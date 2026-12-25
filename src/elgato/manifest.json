@@ -1,0 +1,66 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.monkeyman6429.fullscreenmedia",
+  "Name": "Full Screen Media",
+  "Version": "1.0.0.0",
+  "Author": "monkeyman6429",
+  "Description": "Put a picture, GIF or video on a button and press it to fill the whole deck.",
+  "URL": "https://github.com/monkeyman6429/Stream-Deck-Media-Plugin",
+  "Category": "Full Screen Media",
+  "CategoryIcon": "images/action",
+  "Icon": "images/plugin",
+  "CodePath": "FullScreenMedia.exe",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.6"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.monkeyman6429.fullscreenmedia.show",
+      "Name": "Full Screen Media",
+      "Tooltip": "Shows a picture, GIF or video on the button. Press to fill the whole deck, press any key to go back.",
+      "Icon": "images/action",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/key",
+          "FontSize": 10,
+          "TitleAlignment": "bottom"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    }
+  ],
+  "Profiles": [
+    {
+      "Name": "profiles/Full Screen",
+      "DeviceType": 0,
+      "Readonly": true,
+      "DontAutoSwitchWhenInstalled": true,
+      "AutoInstall": true
+    },
+    {
+      "Name": "profiles/Full Screen Mini",
+      "DeviceType": 1,
+      "Readonly": true,
+      "DontAutoSwitchWhenInstalled": true,
+      "AutoInstall": true
+    },
+    {
+      "Name": "profiles/Full Screen XL",
+      "DeviceType": 2,
+      "Readonly": true,
+      "DontAutoSwitchWhenInstalled": true,
+      "AutoInstall": true
+    }
+  ]
+}

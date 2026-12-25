@@ -1,0 +1,47 @@
+{
+  "Actions": [
+    {
+      "UUID": "com.monkeyman6429.fullscreenmedia.show",
+      "Name": "Full Screen Media",
+      "Tooltip": "Shows a picture, GIF or video on the button. Press to fill the whole deck, press any key to go back.",
+      "Icon": "images/action.png",
+      "States": [
+        {
+          "Image": "images/key.png",
+          "FontSize": "10",
+          "TitleAlignment": "bottom"
+        }
+      ],
+      "Settings": {
+        "file": "",
+        "fit": "cover",
+        "sound": false
+      },
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "inspector.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "monkeyman6429",
+  "Name": "Full Screen Media",
+  "Description": "Put a picture, GIF or video on a button and press it to fill the whole deck.",
+  "Category": "Full Screen Media",
+  "CategoryIcon": "images/action.png",
+  "Icon": "images/key.png",
+  "CodePath": "FullScreenMedia.exe",
+  "Version": "1.0.0",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  },
+  "URL": "https://github.com/monkeyman6429/Stream-Deck-Media-Plugin"
+}
