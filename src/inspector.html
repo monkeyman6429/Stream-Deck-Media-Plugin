@@ -10,6 +10,8 @@
   button, select { background: #454545; color: #fff; border: 1px solid #5a5a5a; border-radius: 4px; padding: 6px 12px; font: inherit; }
   button:hover, select:hover { background: #505050; }
   button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #0078ff; }
+  .row[hidden] { display: none; }
+  #volume { flex: 1; min-width: 0; max-width: 200px; accent-color: #0078ff; }
   #name { overflow-wrap: anywhere; }
   #error { color: #ff9b8f; margin: 0 0 12px 90px; }
   #error:empty { display: none; }
@@ -26,6 +28,7 @@
       <option value="stretch">Stretch</option>
     </select></div>
   <div class="row"><label for="sound">Sound</label><input type="checkbox" id="sound"><span>Play video sound on the PC</span></div>
+  <div class="row" id="volumeRow" hidden><label for="volume">Volume</label><input type="range" id="volume" min="0" max="100" value="100"><span id="percent">100%</span></div>
 <script>
   var ws, uuid, info;
   function $(id) { return document.getElementById(id); }
@@ -35,7 +38,13 @@
     $('clear').hidden = !s.file;
     $('fit').value = s.fit || 'cover';
     $('sound').checked = !!s.sound;
+    $('volume').value = s.volume === undefined ? 100 : s.volume;
+    showVolume();
     $('error').textContent = s.error || '';
+  }
+  function showVolume() {
+    $('volumeRow').hidden = !$('sound').checked;
+    $('percent').textContent = $('volume').value + '%';
   }
   function tell(p) {
     if (!ws || ws.readyState !== 1) return;
@@ -54,10 +63,11 @@
     };
   }
   window.connectElgatoStreamDeckSocket = window.connectMiraBoxSDSocket = window.connectSDSocket = connect;
-  function set() { tell({ cmd: 'set', fit: $('fit').value, sound: $('sound').checked }); }
+  function set() { showVolume(); tell({ cmd: 'set', fit: $('fit').value, sound: $('sound').checked, volume: +$('volume').value }); }
   $('browse').onclick = function () { tell({ cmd: 'browse' }); };
   $('clear').onclick = function () { tell({ cmd: 'clear' }); };
-  $('fit').onchange = $('sound').onchange = set;
+  $('fit').onchange = $('sound').onchange = $('volume').onchange = set;
+  $('volume').oninput = showVolume;
 </script>
 </body>
 </html>

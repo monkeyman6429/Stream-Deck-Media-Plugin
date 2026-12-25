@@ -33,7 +33,7 @@
   "CategoryIcon": "images/action.png",
   "Icon": "images/key.png",
   "CodePath": "FullScreenMedia.exe",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "OS": [
     {
       "Platform": "windows",

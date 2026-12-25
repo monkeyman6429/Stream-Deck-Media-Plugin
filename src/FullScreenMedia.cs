@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net.WebSockets;
@@ -71,9 +72,9 @@ abstract class Media : IDisposable
 
     static readonly string[] VideoTypes = { ".mp4", ".m4v", ".mov", ".avi", ".wmv", ".mkv", ".webm", ".mpg", ".mpeg", ".3gp" };
 
-    public static Media Open(string path, bool sound)
+    public static Media Open(string path, bool sound, int volume = 100)
     {
-        if (VideoTypes.Contains(Path.GetExtension(path).ToLowerInvariant())) return new VideoMedia(path, sound);
+        if (VideoTypes.Contains(Path.GetExtension(path).ToLowerInvariant())) return new VideoMedia(path, sound, volume);
         return new ImageMedia(path);
     }
 
@@ -169,6 +170,7 @@ class Button
     public string Context, Action, Device;
     public string File = "", Fit = "cover";
     public bool Sound;
+    public int Volume = 100;            // percent
 
     public Media Loading;               // open only while the preview is being captured
     public DateTime LoadStart;
@@ -183,8 +185,11 @@ class Button
         if (s.TryGetValue("file", out v)) File = v as string ?? "";
         if (s.TryGetValue("fit", out v)) Fit = v as string ?? "cover";
         if (s.TryGetValue("sound", out v)) Sound = v is bool && (bool)v;
+        double n;
+        if (s.TryGetValue("volume", out v) && double.TryParse(Convert.ToString(v, CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture, out n) && n >= 0 && n <= 100)
+            Volume = (int)Math.Round(n);
     }
-    public Dict Settings() { return new Dict { { "file", File }, { "fit", Fit }, { "sound", Sound } }; }
+    public Dict Settings() { return new Dict { { "file", File }, { "fit", Fit }, { "sound", Sound }, { "volume", Volume } }; }
 
     public void DropPreview()
     {
@@ -548,7 +553,7 @@ class Plugin
         if (b.File == "") { Alert(b, "Choose a file for this button first."); return; }
         if (!File.Exists(b.File)) { Alert(b, "This file was moved or deleted. Choose it again."); return; }
         if (PageName(DeckOf(b.Device)) == null) { Alert(b, "Full screen isn't available for this Stream Deck model yet."); return; }
-        try { screen = Media.Open(b.File, b.Sound); }
+        try { screen = Media.Open(b.File, b.Sound, b.Volume); }
         catch (Exception e) { Alert(b, "Can't open this file: " + e.Message); return; }
         screenButton = b;
         screenStart = DateTime.UtcNow;

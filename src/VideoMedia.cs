@@ -12,16 +12,18 @@ class VideoMedia : Media
     readonly object gate = new object();
     readonly string path;
     readonly bool sound;
+    readonly int volume;    // percent
     volatile bool stop;
     Bitmap latest;      // most recent decoded frame, guarded by gate
     Windows.Media.Playback.MediaPlayer audio;
 
     public override bool Animated { get { return true; } }
 
-    public VideoMedia(string path, bool sound)
+    public VideoMedia(string path, bool sound, int volume)
     {
         this.path = path;
         this.sound = sound;
+        this.volume = volume;
         var t = new Thread(Decode) { IsBackground = true, Name = "video" };
         t.SetApartmentState(ApartmentState.MTA);
         t.Start();
@@ -78,6 +80,7 @@ class VideoMedia : Media
             if (sound)
             {
                 audio = new Windows.Media.Playback.MediaPlayer();
+                audio.Volume = volume / 100.0;
                 audio.Source = Windows.Media.Core.MediaSource.CreateFromUri(new Uri(path));
                 audio.Play();
             }

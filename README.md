@@ -6,7 +6,7 @@ Put a **picture, GIF or video** on a button. Press it and it fills your **whole 
 
 - The button itself shows a small, moving preview.
 - Fill, show all, or stretch to fit.
-- Optional video sound through your PC.
+- Optional video sound through your PC, with a volume slider for each button.
 - Windows 10 and 11. Nothing else to install.
 
 ## What happens when you press it
