@@ -66,7 +66,7 @@ foreach ($s in $sizes) {
 }
 
 foreach ($d in $sd, $el) { Copy-Item build\FullScreenMedia.exe, src\inspector.html "$d\$id" }
-Copy-Item src\fifine\manifest.json "$sd\$id"; Copy-Item src\elgato\manifest.json "$el\$id"
+Copy-Item src\fifine\manifest.json "$sd\$id"; Copy-Item src\fifine\monkey.png "$sd\$id\images"; Copy-Item src\elgato\manifest.json "$el\$id"
 Copy-Item src\fifine\install.ps1, src\fifine\Install.bat $sd
 Copy-Item downloads\fifine\README.md "$sd\README.txt"
 Save-Zip "$PSScriptRoot\downloads\fifine\FullScreenMedia-fifine.zip" (Get-Tree $sd)
