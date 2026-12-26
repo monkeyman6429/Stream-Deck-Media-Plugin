@@ -29,11 +29,11 @@
   "Author": "monkeyman6429",
   "Name": "Full Screen Media",
   "Description": "Put a picture, GIF or video on a button and press it to fill the whole deck.",
-  "Category": "Full Screen Media",
+  "Category": "Monkey's Plugins",
   "CategoryIcon": "images/action.png",
   "Icon": "images/key.png",
   "CodePath": "FullScreenMedia.exe",
-  "Version": "1.1.2",
+  "Version": "1.1.3",
   "OS": [
     {
       "Platform": "windows",
